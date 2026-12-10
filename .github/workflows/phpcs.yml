@@ -1,6 +1,10 @@
 on: pull_request
 
 name: Inspections
+
+permissions:
+  contents: read
+
 jobs:
   runPHPCSInspection:
     name: Run PHPCS inspection
