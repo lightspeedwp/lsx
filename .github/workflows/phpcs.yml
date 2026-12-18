@@ -1,6 +1,10 @@
 on: pull_request
 
 name: Inspections
+
+permissions:
+  contents: read
+
 jobs:
   runPHPCSInspection:
     name: Run PHPCS inspection
@@ -18,7 +22,7 @@ jobs:
       # current PR. Same pattern tour-operator/ci.yml already uses for its
       # own legacy WPCS debt. Flip continue-on-error to false once cleared.
       continue-on-error: true
-      uses: 10up/wpcs-action@stable
+      uses: 10up/wpcs-action@39f1a9eb6139795e6798d11b51eeecf5a9678ccc # v2.1.0 (stable)
       with:
         # Registers PHPCompatibilityWP alongside WPCS so phpcs.xml.dist's
         # <rule ref="PHPCompatibilityWP" /> resolves; use_local_config then
